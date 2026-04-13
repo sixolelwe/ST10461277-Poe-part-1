@@ -1,4 +1,4 @@
-using System.Media;
+using System.Speech.Synthesis;
 
 namespace CybersecurityAwarenessBot.Services;
 
@@ -8,27 +8,44 @@ public class AudioService
     {
         if (!OperatingSystem.IsWindows())
         {
-            ConsoleStyler.WriteWarning("Audio greeting is only supported on Windows. Continuing without audio.");
-            return;
-        }
-
-        var path = Path.Combine(AppContext.BaseDirectory, "Assets", "welcome.wav");
-
-        if (!File.Exists(path))
-        {
-            ConsoleStyler.WriteWarning("Voice greeting file not found. Continuing without audio.");
             return;
         }
 
         try
         {
-            using var player = new SoundPlayer(path);
-            player.Load();
-            player.PlaySync();
+            using var synthesizer = new SpeechSynthesizer();
+            
+            // Configure voice settings
+            synthesizer.Rate = 0;  // Normal speaking rate
+            synthesizer.Volume = 100;
+            
+            // Speak the greeting
+            string greeting = "Welcome to the Cybersecurity Awareness Assistant. I'm here to help you stay safe online.";
+            synthesizer.Speak(greeting);
         }
         catch
         {
-            ConsoleStyler.WriteWarning("Unable to play voice greeting. Continuing with text mode.");
+            // Silently continue if speech synthesis fails
+        }
+    }
+
+    public void SpeakResponse(string text)
+    {
+        if (!OperatingSystem.IsWindows())
+        {
+            return;
+        }
+
+        try
+        {
+            using var synthesizer = new SpeechSynthesizer();
+            synthesizer.Rate = 0;
+            synthesizer.Volume = 100;
+            synthesizer.Speak(text);
+        }
+        catch
+        {
+            // Silently continue if speech synthesis fails
         }
     }
 }

@@ -18,6 +18,8 @@ public class ChatbotApp
         var userName = PromptForName();
 
         ConsoleStyler.WriteBotLine($"Welcome, {userName}! I am your Cybersecurity Awareness Assistant.");
+        _audioService.SpeakResponse($"Welcome, {userName}! I am your Cybersecurity Awareness Assistant.");
+        
         ConsoleStyler.WriteBotLine("Ask me about phishing, passwords, and safe browsing.");
         ConsoleStyler.WriteBotLine("Type 'help' for examples, or 'exit' to quit.");
         ConsoleStyler.DrawDivider();
@@ -35,7 +37,9 @@ public class ChatbotApp
 
             if (IsExitCommand(input))
             {
-                ConsoleStyler.WriteBotLine($"Goodbye, {userName}. Stay cyber safe.");
+                var goodbyeMessage = $"Goodbye, {userName}. Stay cyber safe.";
+                ConsoleStyler.WriteBotLine(goodbyeMessage);
+                _audioService.SpeakResponse(goodbyeMessage);
                 break;
             }
 
